@@ -1,7 +1,7 @@
 "use client";
 import {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import Cookies from 'js-cookie';
 
 export function HomepagePopUp() {

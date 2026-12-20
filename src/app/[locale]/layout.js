@@ -63,8 +63,8 @@ export default async function  RootLayout({children,params}) {
             <SpeedInsights />
             <Analytics />
             <PriceUpdateModal />
+            <Footer/>
         </NextIntlClientProvider>
-        <Footer/>
         <Script src="/js/plugins/jquery-3.4.1.min.js" strategy="beforeInteractive"></Script>
         <Script src="/js/plugins/popper.min.js"></Script>
         <Script src="/js/plugins/waypoint.js"></Script>

@@ -1,5 +1,5 @@
 import {Fragment} from "react";
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import productsData from "@/data/products.json";
 import renderMenu from "@/components/Navigation/Menu";
 import {useLocale, useTranslations} from "next-intl";
@@ -24,14 +24,14 @@ export function MobileNavigation() {
                         </li>
 
                         <li className="menu-item">
-                            <Link href="about"> {messages('aboutUs')} </Link>
+                            <Link href="/about"> {messages('aboutUs')} </Link>
                         </li>
 
                         {/*<li className="menu-item  ">*/}
                         {/*    <Link href="blog">  {messages('blog')}</Link>*/}
                         {/*</li>*/}
                         <li className="menu-item">
-                            <Link href="contact">  {messages('contact')}</Link>
+                            <Link href="/contact">  {messages('contact')}</Link>
                         </li>
                     </ul>
 

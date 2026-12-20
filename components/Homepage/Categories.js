@@ -1,4 +1,4 @@
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import {useTranslations} from "next-intl";
 import {Loading} from "@/components/Commons/Loading";
 import {Suspense} from "react";
@@ -87,7 +87,7 @@ export function HomepageCategories() {
                             </div>
 
                             <div className="col-lg-12 text-center">
-                                <Link href="menu#pizzas" className="btn-custom"> {messages('pizzaMenu.seeAll')}</Link>
+                                <Link href="/menu#pizzas" className="btn-custom"> {messages('pizzaMenu.seeAll')}</Link>
                             </div>
                         </div>
 
@@ -168,7 +168,7 @@ export function HomepageCategories() {
                             </div>
 
                             <div className="col-lg-12 text-center">
-                                <Link href="menu#pasta" className="btn-custom"> {messages('pastaMenu.seeAll')} </Link>
+                                <Link href="/menu#pastas" className="btn-custom"> {messages('pastaMenu.seeAll')} </Link>
                             </div>
                         </div>
 
