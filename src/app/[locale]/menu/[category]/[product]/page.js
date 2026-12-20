@@ -3,7 +3,7 @@ import { findProductBySlug} from "@/lib/dataHelpers";
 import Image from "next/image";
 import {SizeSelector} from "@/components/Products/SizeSelector";
 import {useTranslations} from "next-intl";
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import {Loading} from "@/components/Commons/Loading";
 import { Suspense, use } from "react";
 import {findMenuEntry, menuItemJsonLd, priceText} from "@/lib/menuPrices";
