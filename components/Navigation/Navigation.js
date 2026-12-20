@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import productsData from '@/data/products.json';
 import {useLocale, useTranslations} from "next-intl";
 import renderMenu from "@/components/Navigation/Menu";
@@ -57,14 +57,14 @@ export function Navigation() {
                         </li>
 
                         <li className="menu-item">
-                            <Link href="about"> {messages('aboutUs')} </Link>
+                            <Link href="/about"> {messages('aboutUs')} </Link>
                         </li>
 
                         {/*<li className="menu-item  ">*/}
                         {/*    <Link href="blog">  {messages('blog')}</Link>*/}
                         {/*</li>*/}
                         <li className="menu-item">
-                            <Link href="contact">  {messages('contact')}</Link>
+                            <Link href="/contact">  {messages('contact')}</Link>
                         </li>
                     </ul>
                     <div className="header-controls">

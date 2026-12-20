@@ -1,0 +1,24 @@
+
+
+/* Menu cards: one row per size, so every price keeps its size name */
+.product .product-price-list {
+    width: 100%;
+    margin: 0 0 5px;
+    padding: 0;
+    list-style: none;
+}
+
+.product .product-price-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    text-align: left;
+    line-height: 1.3;
+}
+
+.product .product-price-list strong {
+    color: #1d2228;
+    white-space: nowrap;
+}

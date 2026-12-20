@@ -1,4 +1,4 @@
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import {useTranslations} from "next-intl";
 
 export function Hiring() {
@@ -8,7 +8,7 @@ export function Hiring() {
                 <div className="careerInfo">
                     <h3>{messages('hiring.title')} </h3>
                     <h4>{messages('hiring.text')} </h4>
-                    <Link href="career" className="btn-custom-second"> {messages('hiring.button')}</Link>
+                    <Link href="/career" className="btn-custom-second"> {messages('hiring.button')}</Link>
                 </div>
             </section>
     )

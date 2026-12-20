@@ -1,5 +1,5 @@
 import {useTranslations} from "next-intl";
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import Image from "next/image";
 import {Loading} from "@/components/Commons/Loading";
 import {Suspense} from "react";
@@ -26,7 +26,7 @@ export function HeroSection() {
                             <h2 className="title">  {messages('hero.title')}</h2>
                             <p className="subtitle">
                                 {messages('hero.subtitle')}</p>
-                            <Link href="menu" className="btn-custom primary">  {messages('hero.button')}</Link>
+                            <Link href="/menu" className="btn-custom primary">  {messages('hero.button')}</Link>
                         </div>
 
                     </div>
@@ -41,7 +41,7 @@ export function HeroSection() {
                                 <h5 className="custom-primary"> {messages('about.label')}</h5>
                                 <p className="subtitle">{messages('about.text')}</p>
 
-                                <Link href="about" className="btn-custom"> {messages('about.title')}</Link>
+                                <Link href="/about" className="btn-custom"> {messages('about.title')}</Link>
                             </div>
                         </div>
                         <div className="col-lg-6 mb-lg-30 ct-single-img-wrapper my-2">

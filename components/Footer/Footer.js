@@ -1,4 +1,4 @@
-import Link from "next/link";
+import {Link} from "@/src/i18n/navigation";
 import {useTranslations} from "next-intl";
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
                         <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12 footer-widget">
                             <h5 className="widget-title">  {messages('menu')}</h5>
                             <ul>
-                                <li><Link href="">  {messages('home')}</Link></li>
+                                <li><Link href="/">  {messages('home')}</Link></li>
                                 <li><Link href="/about"> {messages('aboutUs')}</Link></li>
                                 <li><Link href="/menu"> {messages('menu')}</Link></li>
                                 {/*<li><Link href="/blog"> {messages('blog')}</Link></li>*/}
@@ -22,8 +22,8 @@ export default function Footer() {
                         <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12 footer-widget">
                             <h5 className="widget-title">{messages('usefulLinks')}</h5>
                             <ul>
-                                <li><Link href="yourpizza"> {messages('createPizza')}</Link></li>
-                                <li><Link href="policy">  {messages('privacy')}</Link></li>
+                                <li><Link href="/yourpizza"> {messages('createPizza')}</Link></li>
+                                <li><Link href="/policy">  {messages('privacy')}</Link></li>
                             </ul>
                         </div>
                         <div className="col-xl-4 col-lg-4 col-md-6 col-sm-12 footer-widget">

@@ -19,6 +19,22 @@ export async function generateStaticParams() {
     return paths;
 }
 
+export async function generateMetadata({params}) {
+    const {locale, category} = await params;
+    const found = findCategoryBySlug(category, locale);
+    if (!found) return {};
+
+    return {
+        title: `${found.name[locale]} | Dino Pizza`,
+        description: found.description[locale],
+        metadataBase: new URL('https://dinopizza.gr'),
+        alternates: {
+            canonical: `/${locale}/menu/${category}`,
+            languages: {el: `/el/menu/${found.slug.el}`, en: `/en/menu/${found.slug.en}`},
+        },
+    };
+}
+
 export default async function CategoryPage(props) {
     const params = await props.params;
     const {locale, category} = params;

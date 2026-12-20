@@ -41,7 +41,7 @@ function LanguageChanger() {
 
                     if (section === 'menu' && categorySlug) {
                         const localizedCategory = getLocalizedCategorySlug(categorySlug, currentLocale, locale);
-                        href += `/menu/${localizedCategory}`;
+                        href = `/menu/${localizedCategory}`;
 
 
                         if (productSlug) {
