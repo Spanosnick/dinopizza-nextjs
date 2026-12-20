@@ -132,7 +132,8 @@
     "followUs": "Follow Us"
   },
   "MenuPage": {
-    "pageTitle": "Μενού",
+    "pageTitle": "Menu",
+    "metaTitle": "Menu | Dino Pizza",
     "metaDescription": "Discover our menu of authentic Italian pizzas and pastas. Order online and enjoy flavors that will take you on a journey!",
     "detailsCta": "Details",
     "newProduct": "New Product"
