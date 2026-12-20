@@ -5,12 +5,7 @@ import {useTranslations} from "next-intl";
 
 export default function ProductItem({product,locale,categorySlug}) {
     const messages = useTranslations('MenuPage');
-    let finalPrices;
-    if (product.sizes && product.sizes.length > 0) {
-        finalPrices = product.sizes.map(size => `${size.price}€`).join(' | ');
-    } else {
-        finalPrices = product.price + ' €';
-    }
+    const sizeNames = useTranslations('ProductDetails');
     let link = `/menu/${categorySlug}/${product.slug[locale]}`;
 
     return (
@@ -28,7 +23,18 @@ export default function ProductItem({product,locale,categorySlug}) {
                         {product.description && <p> {product.description[locale]}</p> }
                     </div>
                     <div className="product-controls">
-                        <p className="product-price">{finalPrices} </p>
+                        {product.sizes?.length ? (
+                            <ul className="product-price-list">
+                                {product.sizes.map(({size, price}) => (
+                                    <li key={size}>
+                                        <span>{sizeNames(size)}: </span>
+                                        <strong>{price}€</strong>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="product-price">{product.price}€</p>
+                        )}
                         {product.description &&
                         <Link  href={link}
                            className="order-item btn-custom btn-sm shadow-none"> {messages('detailsCta')} </Link>

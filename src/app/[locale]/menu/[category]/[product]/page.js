@@ -6,6 +6,8 @@ import {useTranslations} from "next-intl";
 import Link from "next/link";
 import {Loading} from "@/components/Commons/Loading";
 import { Suspense, use } from "react";
+import {findMenuEntry, menuItemJsonLd, priceText} from "@/lib/menuPrices";
+import JsonLd from "@/components/SEO/JsonLd";
 
 
 export async function generateStaticParams() {
@@ -43,12 +45,28 @@ export async function generateStaticParams() {
 }
 
 
+export async function generateMetadata({params}) {
+    const {locale, category, product} = await params;
+    const entry = findMenuEntry(category, product, locale);
+    if (!entry) return {};
+
+    const path = (l) => `/${l}/menu/${entry.category.slug[l]}/${entry.product.slug[l]}`;
+    return {
+        title: `${entry.product.name[locale]} - ${entry.category.name[locale]} | Dino Pizza`,
+        description: priceText(entry.product, locale),
+        metadataBase: new URL('https://dinopizza.gr'),
+        alternates: {canonical: path(locale), languages: {el: path('el'), en: path('en')}},
+    };
+}
+
 export default function ProductPage(props) {
     const params = use(props.params);
     const {locale, category,product} =  params;
     const {name,description,slug,sizes,price,image,categoryId} =  findProductBySlug(category, product, locale);
     const messages = useTranslations('ProductDetails');
+    const entry = findMenuEntry(category, product, locale);
     return ( <Suspense fallback={<Loading />}>
+        {entry && <JsonLd data={{"@context": "https://schema.org", ...menuItemJsonLd(entry.category, entry.product, locale)}}/>}
         <div className="section product-single">
         <div className="container">
 

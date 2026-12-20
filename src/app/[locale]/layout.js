@@ -28,6 +28,9 @@ const robotoSlab = Roboto_Slab({
     variable: "--font-roboto-slab",
 });
 
+// Fallback for pages without their own metadata
+export const metadata = {title: "Dino Pizza"};
+
 export default async function  RootLayout({children,params}) {
     const {locale} = await params;
     if (!hasLocale(routing.locales, locale)) {
@@ -36,7 +39,6 @@ export default async function  RootLayout({children,params}) {
     return (
         <html lang={locale} className={`${openSans.variable} ${robotoSlab.variable}`}>
         <head>
-            <title>Dino Pizza</title>
             <link rel="stylesheet" href="/css/plugins/bootstrap.min.css"/>
             <link rel="stylesheet" href="/css/plugins/animate.min.css"/>
             <link rel="stylesheet" href="/fonts/font-awesome/css/all.min.css"/>
